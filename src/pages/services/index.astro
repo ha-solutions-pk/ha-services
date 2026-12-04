@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTASection from "../../components/CTASection.astro";
+import { buildServiceSchema } from "../../lib/seo";
+import { siteConfig } from "../../lib/site-config";
+import { serviceGroups, whiteLabelService } from "../../lib/site-config";
+
+const seo = {
+  title: "Our Services | HA Services",
+  description:
+    "Web development, Shopify, software, AI, cloud infrastructure, SEO, store redesign, Meta advertising, automation & integrations, maintenance, and white-label development for businesses worldwide.",
+};
+
+const allServices = serviceGroups.flatMap((g) => g.services);
+
+const serviceSchema = buildServiceSchema({
+  name: "HA Services — Development & Technology Services",
+  description: "Web development, Shopify, software, AI, cloud infrastructure, SEO, store redesign, Meta advertising, automation & integrations, maintenance, and white-label development for businesses worldwide.",
+  url: `${siteConfig.url}/services/`,
+});
+---
+
+<BaseLayout seo={seo} schema={[serviceSchema]}>
+  <section class="section-padding">
+    <div class="container-site">
+      <Breadcrumb items={[{ label: "Services" }]} />
+
+      <!-- Hero -->
+      <div class="max-w-3xl mb-16 md:mb-20">
+        <span class="text-sm font-medium text-surface-400 tracking-wide uppercase animate-on-scroll">Services</span>
+        <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-surface-800 tracking-tight leading-[1.1] animate-on-scroll">
+          Development and technology services
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-surface-500 leading-relaxed animate-on-scroll">
+          From web development and Shopify stores to custom software, AI, cloud infrastructure, and ongoing support — HA Services provides end-to-end development services for businesses worldwide.
+        </p>
+        <div class="mt-8 animate-on-scroll">
+          <a href="/contact/" class="btn btn-primary">
+            Discuss Your Project
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Service groups -->
+      {serviceGroups.map((group) => (
+        <div class="mb-12 md:mb-16">
+          <h2 class="text-xl font-bold text-surface-800 mb-5 animate-on-scroll">{group.heading}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 stagger-children">
+            {group.services.map((service) => (
+              <a
+                href={service.href}
+                class="animate-on-scroll group relative flex flex-col p-6 rounded-2xl border border-surface-200 bg-white hover:border-surface-300 hover:bg-surface-100 transition-all duration-300"
+              >
+                <h3 class="text-lg font-bold text-surface-700 group-hover:text-surface-800 transition-colors">
+                  {service.label}
+                </h3>
+                <p class="mt-2 text-sm text-surface-500 leading-relaxed flex-1">
+                  {service.description}
+                </p>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-surface-400 group-hover:text-brand-500 transition-colors">
+                  Learn more
+                  <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+
+      <!-- White-Label -->
+      <div class="mb-12 md:mb-16">
+        <h2 class="text-xl font-bold text-surface-800 mb-5 animate-on-scroll">Agency Services</h2>
+        <a
+          href={whiteLabelService.href}
+          class="animate-on-scroll group relative flex flex-col p-6 md:p-8 rounded-2xl border border-brand-200 bg-brand-50/50 hover:border-brand-300 hover:bg-brand-50 transition-all duration-300 max-w-2xl"
+        >
+          <div class="flex items-center gap-3 mb-3">
+            <span class="flex-shrink-0 w-10 h-10 rounded-xl bg-brand-100 border border-brand-200 flex items-center justify-center">
+              <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+            </span>
+            <h3 class="text-xl font-bold text-surface-700 group-hover:text-surface-800 transition-colors">
+              {whiteLabelService.label}
+            </h3>
+          </div>
+          <p class="text-surface-500 leading-relaxed">
+            {whiteLabelService.description}. Full-stack development, Shopify, software, AI, infrastructure, and maintenance — delivered under your agency brand.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-500 group-hover:text-brand-600 transition-colors">
+            Learn more
+            <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading="Not sure which service you need?"
+    description="Tell us about your project. We'll recommend the right approach."
+    ctaText="Get in Touch"
+    ctaHref="/contact/"
+  />
+</BaseLayout>

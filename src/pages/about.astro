@@ -1,0 +1,315 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+import { siteConfig } from "../lib/site-config";
+
+const seo = {
+  title: "About HA Services | Development & Technology Company",
+  description:
+    "HA Services is a full-service development and technology company. Web development, Shopify, custom software, AI, cloud infrastructure, and technical support for businesses worldwide.",
+};
+
+const capabilities = [
+  {
+    title: "Web Development",
+    description: "Business websites, landing pages, web applications, admin dashboards, and custom web projects.",
+    href: "/services/web-development/",
+  },
+  {
+    title: "Shopify Development",
+    description: "Custom stores, theme customization, Liquid sections, and app integrations.",
+    href: "/services/shopify-development/",
+  },
+  {
+    title: "Software Development",
+    description: "Custom business software, CRM, inventory systems, client portals, and API integrations.",
+    href: "/services/software-development/",
+  },
+  {
+    title: "AI & Automation",
+    description: "AI chatbots, AI integrations, AI agents, workflow automation, and document processing.",
+    href: "/services/ai-automation/",
+  },
+  {
+    title: "Cloud & Server Infrastructure",
+    description: "VPS setup, Linux administration, Docker, hosting, security, and server maintenance.",
+    href: "/services/cloud-server/",
+  },
+  {
+    title: "SEO & Optimization",
+    description: "Technical SEO, on-page SEO, speed optimization, and analytics tracking.",
+    href: "/services/seo-optimization/",
+  },
+  {
+    title: "Store Redesign & CRO",
+    description: "Conversion-focused store redesigns, layout improvements, and optimization.",
+    href: "/services/store-redesign-cro/",
+  },
+  {
+    title: "Meta Advertising",
+    description: "Facebook and Instagram ad campaigns with Meta Pixel, Conversion API, and audience targeting.",
+    href: "/services/meta-advertising/",
+  },
+  {
+    title: "Automation & Integrations",
+    description: "WhatsApp automation, Meta messaging, cart recovery, live chat, and third-party tool integrations.",
+    href: "/services/automation-integrations/",
+  },
+  {
+    title: "Maintenance & Support",
+    description: "Bug fixing, updates, performance optimization, deployment, and ongoing maintenance.",
+    href: "/services/maintenance-support/",
+  },
+  {
+    title: "White-Label Development",
+    description: "Complete development support for agencies under your brand.",
+    href: "/services/white-label/",
+  },
+];
+
+const approach = [
+  {
+    step: "01",
+    title: "Understand",
+    description: "We learn your business, goals, audience, and technical requirements before making any recommendations.",
+  },
+  {
+    step: "02",
+    title: "Build",
+    description: "Whether it's a website, application, or infrastructure project — we develop with clean code and modern frameworks.",
+  },
+  {
+    step: "03",
+    title: "Optimize",
+    description: "We refine for performance, security, and user experience. Testing and analytics ensure reliable results.",
+  },
+  {
+    step: "04",
+    title: "Deploy",
+    description: "Safe deployment with staging, version control, and go-live support. Your product is production-ready.",
+  },
+  {
+    step: "05",
+    title: "Support",
+    description: "Ongoing maintenance, monitoring, and technical support to keep your digital products running smoothly.",
+  },
+];
+
+const regions = [
+  { name: "Pakistan", flag: "🇵🇰" },
+  { name: "UAE", flag: "🇦🇪" },
+  { name: "USA", flag: "🇺🇸" },
+  { name: "UK", flag: "🇬🇧" },
+  { name: "Canada", flag: "🇨🇦" },
+  { name: "Europe (remote)", flag: "🌍" },
+];
+
+const coverageText = regions.map((r) => r.name).join(", ").replace(/, ([^,]+)$/, ", and $1");
+---
+
+<BaseLayout seo={seo}>
+  <!-- A. Hero -->
+  <section class="section-padding pb-0">
+    <div class="container-site">
+      <Breadcrumb items={[{ label: "About" }]} />
+
+      <div class="max-w-3xl mb-16 md:mb-20">
+        <span class="text-sm font-medium text-surface-400 tracking-wide uppercase animate-on-scroll">About</span>
+        <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-surface-800 tracking-tight leading-[1.1] animate-on-scroll">
+          The development and technology company behind your digital products
+        </h1>
+
+        <!-- Slogan -->
+        <p class="mt-5 text-lg md:text-xl font-semibold text-surface-600 tracking-wide animate-on-scroll">
+          Growth <span class="text-accent-400 mx-1.5">|</span> Visibility <span class="text-accent-400 mx-1.5">|</span> Success
+        </p>
+
+        <p class="mt-5 text-lg text-surface-500 leading-relaxed animate-on-scroll">
+          HA Services is a full-service development and technology company. We build websites, Shopify stores, custom software, AI solutions, and cloud infrastructure — combining development, optimization, and ongoing support into one focused team.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B. What We Do -->
+  <section class="section-padding border-t border-surface-200" aria-labelledby="what-we-do-heading">
+    <div class="container-site">
+      <div class="max-w-3xl mb-12">
+        <h2 id="what-we-do-heading" class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight animate-on-scroll">
+          What we do
+        </h2>
+        <p class="mt-4 text-surface-500 text-lg leading-relaxed animate-on-scroll">
+          We handle the full lifecycle of digital products — from initial development to ongoing support. Every service is designed to work together as part of a complete technology stack.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl stagger-children">
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">1</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Build the solution</h3>
+            <p class="mt-1 text-sm text-surface-500">Develop websites, applications, Shopify stores, custom software, and AI-powered features with clean code.</p>
+          </div>
+        </div>
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">2</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Customize the experience</h3>
+            <p class="mt-1 text-sm text-surface-500">Tailor layouts, navigation, content, and functionality to your brand, audience, and business requirements.</p>
+          </div>
+        </div>
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">3</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Fix technical problems</h3>
+            <p class="mt-1 text-sm text-surface-500">Diagnose and resolve bugs, layout issues, performance bottlenecks, and integration conflicts.</p>
+          </div>
+        </div>
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">4</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Improve performance</h3>
+            <p class="mt-1 text-sm text-surface-500">Optimize for speed, mobile experience, user experience, and conversion — across any platform.</p>
+          </div>
+        </div>
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">5</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Set up infrastructure</h3>
+            <p class="mt-1 text-sm text-surface-500">Configure servers, hosting, domains, SSL, CI/CD pipelines, Docker, and cloud environments.</p>
+          </div>
+        </div>
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">6</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Automate with AI</h3>
+            <p class="mt-1 text-sm text-surface-500">Integrate AI chatbots, agents, workflow automation, messaging bots, and document processing systems.</p>
+          </div>
+        </div>
+        <div class="animate-on-scroll flex items-start gap-4 p-5 rounded-xl border border-surface-200 bg-surface-100 md:col-span-2 md:max-w-[calc(50%-0.625rem)]">
+          <span class="flex-shrink-0 w-8 h-8 rounded-lg bg-surface-200 border border-surface-300 flex items-center justify-center text-sm font-semibold text-surface-600">7</span>
+          <div>
+            <h3 class="text-sm font-semibold text-surface-700">Support and maintain</h3>
+            <p class="mt-1 text-sm text-surface-500">Ongoing bug fixes, updates, monitoring, and technical support to keep your products running smoothly.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. Our Capabilities -->
+  <section class="section-padding border-t border-surface-200 bg-surface-100" aria-labelledby="capabilities-heading">
+    <div class="container-site">
+      <div class="max-w-2xl mb-10">
+        <h2 id="capabilities-heading" class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight animate-on-scroll">
+          Our capabilities
+        </h2>
+        <p class="mt-4 text-surface-500 text-lg leading-relaxed animate-on-scroll">
+          Eleven service areas covering everything from web development to AI, infrastructure, and ongoing support.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 stagger-children">
+        {capabilities.map((cap) => (
+          <a
+            href={cap.href}
+            class="animate-on-scroll group flex flex-col p-6 rounded-2xl border border-surface-200 bg-white hover:border-surface-300 transition-all duration-300"
+          >
+            <h3 class="text-lg font-semibold text-surface-800 group-hover:text-surface-900 transition-colors">
+              {cap.title}
+            </h3>
+            <p class="mt-2 text-sm text-surface-500 leading-relaxed flex-1">
+              {cap.description}
+            </p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-surface-400 group-hover:text-surface-600 transition-colors">
+              Learn more
+              <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- D. How We Approach Development -->
+  <section class="section-padding border-t border-surface-200" aria-labelledby="approach-heading">
+    <div class="container-site">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+        <div class="max-w-lg">
+          <h2 id="approach-heading" class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight animate-on-scroll">
+            How we approach development
+          </h2>
+          <p class="mt-4 text-surface-500 text-lg leading-relaxed animate-on-scroll">
+            Our approach is practical and results-oriented. We focus on the fundamentals — well-built code, reliable infrastructure, and clear communication — rather than overpromising outcomes.
+          </p>
+        </div>
+
+        <div class="space-y-0 stagger-children">
+          {approach.map((a, i) => (
+            <div class="animate-on-scroll relative flex gap-5">
+              <div class="flex-shrink-0 flex flex-col items-center">
+                <span class="relative z-10 flex items-center justify-center w-9 h-9 rounded-full border border-surface-300 bg-surface-200 text-xs font-semibold text-surface-600">
+                  {a.step}
+                </span>
+                {i < approach.length - 1 && (
+                  <div class="w-px flex-1 bg-surface-200" />
+                )}
+              </div>
+              <div class="flex-1 pb-7">
+                <h3 class="text-base font-semibold text-surface-700">{a.title}</h3>
+                <p class="mt-1.5 text-sm text-surface-500 leading-relaxed">{a.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E. Global / Remote Service -->
+  <section class="section-padding border-t border-surface-200 bg-surface-100" aria-labelledby="coverage-heading">
+    <div class="container-site text-center">
+      <h2 id="coverage-heading" class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight animate-on-scroll">
+        Serving brands worldwide
+      </h2>
+      <p class="mt-4 text-surface-500 text-lg leading-relaxed max-w-2xl mx-auto animate-on-scroll">
+        Fully remote. We work with clients across {coverageText} — delivering the same quality service regardless of location.
+      </p>
+      <p class="mt-3 text-surface-400 text-sm animate-on-scroll">
+        Primary language: English. Urdu support available for clients in Pakistan.
+      </p>
+
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        {regions.map((region, i) => (
+          <span class={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-white text-sm font-medium text-surface-600 flag-animate`} style={`transition-delay: ${i * 100}ms`}>
+            <span aria-hidden="true">{region.flag}</span>
+            {region.name}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- F. CTA -->
+  <section class="section-padding border-t border-surface-200" aria-label="Call to action">
+    <div class="container-site text-center">
+      <h2 class="text-2xl md:text-3xl lg:text-4xl font-bold text-surface-800 tracking-tight max-w-2xl mx-auto animate-on-scroll">
+        Ready to discuss your project?
+      </h2>
+      <p class="mt-4 text-surface-500 text-lg max-w-xl mx-auto leading-relaxed animate-on-scroll">
+        Whether you need a website, custom software, Shopify store, AI integration, infrastructure support, or ongoing maintenance — let's talk about your goals.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 animate-on-scroll">
+        <a href="/contact/" class="btn btn-primary">
+          Get in Touch
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+        </a>
+        <a href="/services/" class="btn btn-secondary">
+          View Our Services
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,306 @@
+---
+import { navigation, serviceGroups, whiteLabelService, siteConfig } from "../lib/site-config";
+import MegaMenu from "./MegaMenu.astro";
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  if (href === "/") return currentPath === "/";
+  return currentPath.startsWith(href);
+}
+
+function isServicesActive(): boolean {
+  return currentPath.startsWith("/services/");
+}
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-surface-200 bg-white/80 backdrop-blur-md"
+  role="banner"
+>
+  <nav class="container-site flex items-center justify-between h-16 md:h-18" aria-label="Main navigation">
+    <!-- Logo -->
+    <a
+      href="/"
+      class="flex items-center shrink-0"
+      aria-label={`${siteConfig.name} — home`}
+    >
+      <span class="text-lg md:text-xl font-bold text-surface-900 tracking-tight">{siteConfig.name}</span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <ul class="hidden md:flex items-center gap-1" role="list">
+      {navigation.main.map((item) => (
+        <li class:list={["relative", "group", item.mega && "mega-parent"]}>
+          {item.mega ? (
+            <div class="relative">
+              <a
+                href={item.href}
+                class:list={[
+                  "flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                  isServicesActive()
+                    ? "text-surface-900 bg-surface-100"
+                    : "text-surface-600 hover:text-surface-900 hover:bg-surface-100/60",
+                ]}
+                aria-haspopup="true"
+              >
+                {item.label}
+                <svg class="w-3 h-3 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <MegaMenu />
+            </div>
+          ) : (
+            <a
+              href={item.href}
+              class:list={[
+                "px-3 py-2 rounded-lg text-sm font-medium transition-colors",
+                isActive(item.href)
+                  ? "text-surface-900 bg-surface-100"
+                  : "text-surface-600 hover:text-surface-900 hover:bg-surface-100/60",
+              ]}
+            >
+              {item.label}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA -->
+    <a
+      href="/contact/"
+      class="hidden md:inline-flex btn btn-primary text-sm"
+    >
+      Discuss Your Project
+    </a>
+
+    <!-- Mobile menu button -->
+    <button
+      type="button"
+      class="md:hidden relative w-10 h-10 flex items-center justify-center rounded-lg text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-colors"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      id="mobile-menu-button"
+    >
+      <!-- Hamburger icon -->
+      <svg class="w-5 h-5 hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <!-- Close icon (hidden by default) -->
+      <svg class="w-5 h-5 close-icon hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden border-t border-surface-200 bg-white"
+    role="region"
+    aria-label="Mobile navigation"
+  >
+    <ul class="container-site py-4 space-y-1" role="list">
+      <!-- Home -->
+      <li>
+        <a
+          href="/"
+          class:list={[
+            "block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+            isActive("/") ? "text-surface-900 bg-surface-100" : "text-surface-600",
+          ]}
+        >
+          Home
+        </a>
+      </li>
+
+      <!-- Services (expandable) -->
+      <li>
+        <div class="flex items-center justify-between">
+          <a
+            href="/services/"
+            class:list={[
+              "flex-1 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+              isServicesActive() ? "text-surface-900 bg-surface-100" : "text-surface-600",
+            ]}
+          >
+            Services
+          </a>
+          <button
+            type="button"
+            class="mobile-submenu-toggle p-2 rounded-lg text-surface-600 hover:text-surface-900 hover:bg-surface-100 transition-colors"
+            aria-expanded="false"
+            aria-label="Toggle Services submenu"
+          >
+            <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+        <ul class="mobile-submenu hidden pl-4 mt-1 space-y-0.5">
+          {serviceGroups.map((group) => (
+            <li class="pt-2 pb-1">
+              <span class="block px-3 py-1 text-xs font-semibold text-surface-400 uppercase tracking-wider">{group.heading}</span>
+              <ul class="space-y-0.5">
+                {group.services.map((service) => (
+                  <li>
+                    <a
+                      href={service.href}
+                      class:list={[
+                        "block px-3 py-2 rounded-lg text-sm transition-colors",
+                        isActive(service.href) ? "text-surface-900 bg-surface-100" : "text-surface-600 hover:text-surface-900 hover:bg-surface-100/60",
+                      ]}
+                    >
+                      {service.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          <li class="pt-2 pb-1">
+            <span class="block px-3 py-1 text-xs font-semibold text-surface-400 uppercase tracking-wider">Agency</span>
+            <ul class="space-y-0.5">
+              <li>
+                <a
+                  href={whiteLabelService.href}
+                  class:list={[
+                    "block px-3 py-2 rounded-lg text-sm transition-colors",
+                    isActive(whiteLabelService.href) ? "text-surface-900 bg-surface-100" : "text-surface-600 hover:text-surface-900 hover:bg-surface-100/60",
+                  ]}
+                >
+                  {whiteLabelService.label}
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+
+      <!-- Work -->
+      <li>
+        <a
+          href="/#work"
+          class="block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors text-surface-600"
+        >
+          Work
+        </a>
+      </li>
+
+      <!-- About -->
+      <li>
+        <a
+          href="/about/"
+          class:list={[
+            "block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+            isActive("/about/") ? "text-surface-900 bg-surface-100" : "text-surface-600",
+          ]}
+        >
+          About
+        </a>
+      </li>
+
+      <!-- Contact -->
+      <li>
+        <a
+          href="/contact/"
+          class:list={[
+            "block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
+            isActive("/contact/") ? "text-surface-900 bg-surface-100" : "text-surface-600",
+          ]}
+        >
+          Contact
+        </a>
+      </li>
+
+      <li class="pt-2">
+        <a href="/contact/" class="block w-full btn btn-primary text-sm text-center">
+          Discuss Your Project
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<script>
+  const button = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+
+  if (button && menu) {
+    button.addEventListener("click", () => {
+      const isOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!isOpen));
+      menu.classList.toggle("hidden");
+      document.querySelector<HTMLElement>(".hamburger-icon")?.classList.toggle("hidden");
+      document.querySelector<HTMLElement>(".close-icon")?.classList.toggle("hidden");
+
+      if (!isOpen) {
+        const firstLink = menu.querySelector("a");
+        firstLink?.focus();
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !menu.classList.contains("hidden")) {
+        button.setAttribute("aria-expanded", "false");
+        menu.classList.add("hidden");
+        document.querySelector<HTMLElement>(".hamburger-icon")?.classList.remove("hidden");
+        document.querySelector<HTMLElement>(".close-icon")?.classList.add("hidden");
+        button.focus();
+      }
+    });
+
+    // Close on outside click
+    document.addEventListener("click", (e) => {
+      if (!button.contains(e.target as Node) && !menu.contains(e.target as Node)) {
+        if (!menu.classList.contains("hidden")) {
+          button.setAttribute("aria-expanded", "false");
+          menu.classList.add("hidden");
+          document.querySelector<HTMLElement>(".hamburger-icon")?.classList.remove("hidden");
+          document.querySelector<HTMLElement>(".close-icon")?.classList.add("hidden");
+        }
+      }
+    });
+
+    // Mobile submenu toggles
+    document.querySelectorAll(".mobile-submenu-toggle").forEach((toggle) => {
+      toggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const expanded = toggle.getAttribute("aria-expanded") === "true";
+        toggle.setAttribute("aria-expanded", String(!expanded));
+        const submenu = toggle.closest("div")?.parentElement?.querySelector(".mobile-submenu");
+        submenu?.classList.toggle("hidden");
+        const chevron = toggle.querySelector("svg");
+        chevron?.classList.toggle("rotate-180");
+      });
+    });
+  }
+
+  // Desktop mega-menu hover
+  const megaParent = document.querySelector(".mega-parent");
+  if (megaParent) {
+    const megaMenu = megaParent.querySelector(".mega-menu") as HTMLElement;
+    let closeTimeout: ReturnType<typeof setTimeout>;
+
+    if (megaMenu) {
+      megaParent.addEventListener("mouseenter", () => {
+        clearTimeout(closeTimeout);
+        megaMenu.style.opacity = "1";
+        megaMenu.style.transform = "translateX(-50%) scale(1)";
+        megaMenu.style.pointerEvents = "auto";
+      });
+
+      megaParent.addEventListener("mouseleave", () => {
+        closeTimeout = setTimeout(() => {
+          megaMenu.style.opacity = "0";
+          megaMenu.style.transform = "translateX(-50%) scale(0.95)";
+          megaMenu.style.pointerEvents = "none";
+        }, 150);
+      });
+    }
+  }
+</script>

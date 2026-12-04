@@ -1,0 +1,51 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon?: string;
+  href?: string;
+}
+
+const { title, description, icon, href } = Astro.props;
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      class="group relative flex flex-col p-6 md:p-8 rounded-2xl border border-surface-200 bg-white shadow-tinted hover:shadow-tinted-hover hover:border-brand-200 transition-all duration-300"
+    >
+      {icon && (
+        <span class="text-2xl mb-4 block w-12 h-12 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-500 group-hover:bg-brand-100 transition-colors">
+          <Fragment set:html={icon} />
+        </span>
+      )}
+      <h3 class="text-lg font-semibold text-surface-800 group-hover:text-brand-600 transition-colors">
+        {title}
+      </h3>
+      <p class="mt-2 text-sm text-surface-500 leading-relaxed flex-1">
+        {description}
+      </p>
+      <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-brand-500 group-hover:text-brand-600 transition-colors">
+        Learn more
+        <svg class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </span>
+    </a>
+  ) : (
+    <div class="relative flex flex-col p-6 md:p-8 rounded-2xl border border-surface-200 bg-white shadow-tinted">
+      {icon && (
+        <span class="text-2xl mb-4 block w-12 h-12 rounded-xl bg-brand-50 border border-brand-100 flex items-center justify-center text-brand-500">
+          <Fragment set:html={icon} />
+        </span>
+      )}
+      <h3 class="text-lg font-semibold text-surface-800">
+        {title}
+      </h3>
+      <p class="mt-2 text-sm text-surface-500 leading-relaxed flex-1">
+        {description}
+      </p>
+    </div>
+  )
+}

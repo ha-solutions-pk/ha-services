@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumb from "../components/Breadcrumb.astro";
+
+const seo = {
+  title: "Terms of Service | HA Services",
+  description: "Terms of service for HA Services. Terms governing website use, service inquiries, and project agreements.",
+};
+---
+
+<BaseLayout seo={seo}>
+  <section class="section-padding">
+    <div class="container-site">
+      <Breadcrumb items={[{ label: "Terms of Service" }]} />
+
+      <div class="max-w-3xl">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-surface-800 tracking-tight mb-8">Terms of Service</h1>
+        <p class="text-sm text-surface-400 mb-10">Last updated: September 2026</p>
+
+        <div class="prose-surface space-y-8">
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">1. Acceptance of Terms</h2>
+            <p class="text-surface-600 leading-relaxed">By accessing or using the HA Services website (ha-services.vercel.app), you agree to these terms. If you do not agree with any part of these terms, please do not use our website.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">2. Website Visitors</h2>
+            <p class="text-surface-600 leading-relaxed">Our website is provided for informational purposes. You may browse our site to learn about our services and company. We reserve the right to modify or discontinue any part of the website at any time without notice.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">3. Service Inquiries</h2>
+            <p class="text-surface-600 leading-relaxed">When you contact us through our website form, WhatsApp, or other channels, you are making an inquiry about our services. Submitting an inquiry does not create a binding agreement or obligation on either party. All projects require a separate written agreement before work begins.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">4. Project Scope and Agreements</h2>
+            <p class="text-surface-600 leading-relaxed">Every project is governed by a separate written agreement that defines the scope, deliverables, timeline, and terms. These terms apply only to website use and do not govern project work. In case of conflict between these terms and a project agreement, the project agreement takes precedence.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">5. Pricing and Quotations</h2>
+            <p class="text-surface-600 leading-relaxed">Any pricing information provided on our website, through inquiries, or in preliminary discussions is indicative and subject to change. Final pricing is established in a project agreement after scope confirmation. We reserve the right to adjust quotations based on changed requirements.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">6. Client-Provided Materials</h2>
+            <p class="text-surface-600 leading-relaxed">For projects, clients are responsible for providing accurate and complete content, including text, images, branding assets, and access credentials. We are not liable for delays or issues caused by incomplete or inaccurate client-provided materials.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">7. Intellectual Property</h2>
+            <p class="text-surface-600 leading-relaxed">Ownership of intellectual property for completed projects is defined in the applicable project agreement. Unless otherwise agreed in writing, we retain the right to display completed work for marketing purposes. Client trademarks and branding remain the property of the client.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">8. Third-Party Services and Platforms</h2>
+            <p class="text-surface-600 leading-relaxed">Our work may involve third-party platforms and services, including but not limited to Shopify, hosting providers, domain registrars, payment processors, APIs, and cloud services. We are not responsible for the availability, pricing, policies, or performance of these third-party services. Any issues arising from third-party platforms are governed by the terms of those platforms.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">9. Maintenance and Support</h2>
+            <p class="text-surface-600 leading-relaxed">Ongoing maintenance and support services, where provided, are governed by separate agreements. Maintenance does not include new feature development, major redesigns, or work outside the agreed scope. We are not liable for issues caused by client-initiated changes to code, content, or configurations.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">10. Project Delivery</h2>
+            <p class="text-surface-600 leading-relaxed">Project timelines and delivery dates provided in agreements are estimates. We will communicate promptly if delays occur. We are not liable for delays caused by client feedback, third-party services, or circumstances beyond our reasonable control.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">11. Client Responsibilities</h2>
+            <p class="text-surface-600 leading-relaxed mb-3">Clients are expected to:</p>
+            <ul class="list-disc list-inside text-surface-600 space-y-2 ml-4">
+              <li>Provide timely feedback and approvals</li>
+              <li>Supply accurate project requirements and materials</li>
+              <li>Designate a point of contact for communication</li>
+              <li>Fulfill payment obligations as agreed in the project agreement</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">12. Payment Terms</h2>
+            <p class="text-surface-600 leading-relaxed">Payment terms, schedules, and methods are defined in individual project agreements. Work may be suspended or delayed if payment terms are not met as agreed.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">13. Limitation of Liability</h2>
+            <p class="text-surface-600 leading-relaxed">To the maximum extent permitted by law, HA Services shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our website or services. Our total liability for any claim shall not exceed the amount paid by you for the specific service giving rise to the claim, as documented in the applicable project agreement.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">14. No Guarantee of Results</h2>
+            <p class="text-surface-600 leading-relaxed">We do not guarantee specific business results, search engine rankings, traffic levels, conversion rates, ad performance, or revenue outcomes from our services. While we apply proven methodologies, results depend on many factors outside our control, including market conditions, competition, and client implementation.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">15. Suspension and Termination</h2>
+            <p class="text-surface-600 leading-relaxed">We reserve the right to suspend or terminate website access or project work if payment terms are breached, or if continued work becomes impractical due to client behavior, missed deadlines, or other circumstances beyond our reasonable control. Termination terms for projects are defined in the applicable project agreement.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">16. Changes to Terms</h2>
+            <p class="text-surface-600 leading-relaxed">We may update these terms from time to time. Changes will be reflected on this page with an updated date. Continued use of our website after changes are posted constitutes acceptance of the revised terms.</p>
+          </section>
+
+          <section>
+            <h2 class="text-xl font-bold text-surface-800 mb-3">17. Contact</h2>
+            <p class="text-surface-600 leading-relaxed">For questions about these terms, contact us at:</p>
+            <p class="text-surface-600 leading-relaxed mt-3">
+              <strong class="text-surface-700">HA Services</strong><br />
+              WhatsApp: <a href="https://wa.me/923266900001" class="text-brand-500 hover:text-brand-600 transition-colors" target="_blank" rel="noopener noreferrer">+92 326 6900001</a>
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

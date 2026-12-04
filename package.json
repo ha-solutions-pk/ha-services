@@ -1,0 +1,20 @@
+{
+  "name": "ha-services",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "HA Services — Development & Technology Services (web, Shopify, software, AI, cloud, SEO)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^5.12.8"
+  },
+  "devDependencies": {
+    "@astrojs/tailwind": "^6.0.2",
+    "tailwindcss": "^3.4.17"
+  }
+}

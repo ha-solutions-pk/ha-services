@@ -1,0 +1,151 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTASection from "../../components/CTASection.astro";
+import { buildServiceSchema } from "../../lib/seo";
+import { siteConfig } from "../../lib/site-config";
+
+const seo = {
+  title: "Maintenance & Technical Support | HA Services",
+  description:
+    "Bug fixing, website updates, performance optimization, deployment, hosting support, and ongoing technical maintenance for websites and applications.",
+};
+
+const capabilities = [
+  {
+    title: "Bug Fixing",
+    description: "Fast diagnosis and resolution of layout issues, functionality bugs, conflicts, and technical problems across websites and applications.",
+  },
+  {
+    title: "Website Updates",
+    description: "Content updates, feature additions, design modifications, and functionality improvements for existing websites.",
+  },
+  {
+    title: "Performance Optimization",
+    description: "Speed improvements, caching configuration, image optimization, and code refactoring for faster load times.",
+  },
+  {
+    title: "Deployment",
+    description: "Safe deployment of updates, new features, and migrations. Staging environments, version control, and rollback procedures.",
+  },
+  {
+    title: "Hosting & Server Support",
+    description: "Server troubleshooting, hosting configuration, DNS management, SSL renewals, and infrastructure support.",
+  },
+  {
+    title: "Ongoing Technical Maintenance",
+    description: "Regular updates, security patches, dependency upgrades, and proactive monitoring to keep your digital products running smoothly.",
+  },
+];
+
+const workflow = [
+  { step: "01", title: "Assess", description: "We review your current setup, identify issues, and understand your maintenance needs." },
+  { step: "02", title: "Plan", description: "Prioritized maintenance plan with clear scope, timelines, and communication protocols." },
+  { step: "03", title: "Execute", description: "Regular maintenance, bug fixes, and updates delivered on schedule with transparent communication." },
+  { step: "04", title: "Monitor", description: "Ongoing monitoring and proactive issue prevention. We catch problems before they affect your users." },
+];
+
+const serviceSchema = buildServiceSchema({
+  name: "Maintenance & Technical Support",
+  description: "Bug fixing, website updates, performance optimization, deployment, hosting support, and ongoing technical maintenance.",
+  url: `${siteConfig.url}/services/maintenance-support/`,
+});
+---
+
+<BaseLayout seo={seo} schema={[serviceSchema]}>
+  <section class="section-padding">
+    <div class="container-site">
+      <Breadcrumb items={[
+        { label: "Services", href: "/services/" },
+        { label: "Maintenance & Support" },
+      ]} />
+
+      <div class="max-w-3xl mb-16 md:mb-20">
+        <span class="text-sm font-medium text-surface-400 tracking-wide uppercase animate-on-scroll">Maintenance & Technical Support</span>
+        <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-surface-800 tracking-tight leading-[1.1] animate-on-scroll">
+          Ongoing maintenance and technical support
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-surface-500 leading-relaxed animate-on-scroll">
+          Your website or application needs ongoing care to stay fast, secure, and functional. We handle bug fixes, updates, performance optimization, and deployment so you can focus on your business.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 animate-on-scroll">
+          <a href="/contact/" class="btn btn-primary">
+            Get Support
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+          <a href="/services/" class="btn btn-secondary">
+            All Services
+          </a>
+        </div>
+      </div>
+
+      <div class="mb-16 md:mb-20">
+        <h2 class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight mb-6 animate-on-scroll">
+          What we handle
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 stagger-children">
+          {capabilities.map((cap) => (
+            <div class="animate-on-scroll flex flex-col p-6 rounded-2xl border border-surface-200 bg-white">
+              <h3 class="text-lg font-semibold text-surface-700">{cap.title}</h3>
+              <p class="mt-2 text-sm text-surface-500 leading-relaxed flex-1">{cap.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mb-16 md:mb-20 max-w-prose">
+        <h2 class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight mb-5 animate-on-scroll">
+          How it helps your business
+        </h2>
+        <div class="space-y-4 text-surface-600 text-body-md leading-relaxed animate-on-scroll">
+          <p>
+            Websites and applications degrade over time without maintenance — outdated dependencies cause security vulnerabilities, performance degrades, and small bugs accumulate.
+          </p>
+          <p>
+            Our maintenance support keeps your digital products running smoothly. Regular updates, proactive monitoring, and fast bug fixes mean fewer issues and less downtime for your business.
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-16 md:mb-20">
+        <h2 class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight mb-8 animate-on-scroll">
+          Our process
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger-children">
+          {workflow.map((w) => (
+            <div class="animate-on-scroll flex flex-col p-5 rounded-2xl border border-surface-200 bg-white">
+              <span class="text-sm font-semibold text-surface-400 mb-3">{w.step}</span>
+              <h3 class="text-lg font-semibold text-surface-700">{w.title}</h3>
+              <p class="mt-2 text-sm text-surface-500 leading-relaxed">{w.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t border-surface-200 pt-12 animate-on-scroll">
+        <h2 class="text-xl font-bold text-surface-800 mb-5">Related services</h2>
+        <div class="flex flex-wrap gap-3">
+          <a href="/services/cloud-server/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Cloud & Server
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+          <a href="/services/store-redesign-cro/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Store Redesign & CRO
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+          <a href="/services/web-development/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Web Development
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading="Need ongoing support?"
+    description="Let's set up a maintenance plan that keeps your digital products running smoothly."
+    ctaText="Get Support"
+    ctaHref="/contact/"
+  />
+</BaseLayout>

@@ -1,0 +1,155 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import CTASection from "../../components/CTASection.astro";
+import { buildServiceSchema } from "../../lib/seo";
+import { siteConfig } from "../../lib/site-config";
+
+const seo = {
+  title: "AI & Automation Services | HA Services",
+  description:
+    "AI-powered websites, chatbots, AI integrations, AI agents, workflow automation, and document processing for businesses.",
+};
+
+const capabilities = [
+  {
+    title: "AI-Powered Websites & Applications",
+    description: "Websites and apps with built-in AI features — recommendation engines, content generation, smart search, and intelligent user experiences.",
+  },
+  {
+    title: "AI Chatbots",
+    description: "Custom chatbots for customer support, lead qualification, and product recommendations. Integrated with your website, WhatsApp, or messaging platforms.",
+  },
+  {
+    title: "AI Integrations",
+    description: "Connect AI models and services to your existing systems. OpenAI, Anthropic, Google AI, and custom models integrated into your workflows.",
+  },
+  {
+    title: "AI Agents",
+    description: "Autonomous AI agents that handle multi-step tasks — data research, content creation, customer outreach, and operational workflows.",
+  },
+  {
+    title: "Workflow Automation",
+    description: "Automate repetitive business processes — data entry, report generation, email sequences, and cross-platform synchronization.",
+  },
+  {
+    title: "AI Data & Document Processing",
+    description: "Extract, classify, and process data from documents, forms, and images using AI. Automate document-heavy workflows.",
+  },
+];
+
+const workflow = [
+  { step: "01", title: "Assess", description: "We identify the AI and automation opportunities with the highest impact for your business processes." },
+  { step: "02", title: "Design", description: "Solution architecture, model selection, and integration planning tailored to your requirements." },
+  { step: "03", title: "Build", description: "Development with iterative testing. AI features are validated against real data and real use cases." },
+  { step: "04", title: "Deploy & Iterate", description: "Production deployment with monitoring. AI models are refined based on real-world performance." },
+];
+
+const serviceSchema = buildServiceSchema({
+  name: "AI & Automation Services",
+  description: "AI-powered websites, chatbots, AI integrations, AI agents, workflow automation, and document processing.",
+  url: `${siteConfig.url}/services/ai-automation/`,
+});
+---
+
+<BaseLayout seo={seo} schema={[serviceSchema]}>
+  <section class="section-padding">
+    <div class="container-site">
+      <Breadcrumb items={[
+        { label: "Services", href: "/services/" },
+        { label: "AI & Automation" },
+      ]} />
+
+      <div class="max-w-3xl mb-16 md:mb-20">
+        <span class="text-sm font-medium text-surface-400 tracking-wide uppercase animate-on-scroll">AI & Automation</span>
+        <h1 class="mt-3 text-3xl sm:text-4xl md:text-5xl font-bold text-surface-800 tracking-tight leading-[1.1] animate-on-scroll">
+          AI-powered solutions and workflow automation
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-surface-500 leading-relaxed animate-on-scroll">
+          From AI chatbots and intelligent integrations to fully automated workflows — we build the AI and automation systems that save time and scale your operations.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 animate-on-scroll">
+          <a href="/contact/" class="btn btn-primary">
+            Discuss Your Project
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+          </a>
+          <a href="/services/" class="btn btn-secondary">
+            All Services
+          </a>
+        </div>
+      </div>
+
+      <div class="mb-16 md:mb-20">
+        <h2 class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight mb-6 animate-on-scroll">
+          What we build
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 stagger-children">
+          {capabilities.map((cap) => (
+            <div class="animate-on-scroll flex flex-col p-6 rounded-2xl border border-surface-200 bg-white">
+              <h3 class="text-lg font-semibold text-surface-700">{cap.title}</h3>
+              <p class="mt-2 text-sm text-surface-500 leading-relaxed flex-1">{cap.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="mb-16 md:mb-20 max-w-prose">
+        <h2 class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight mb-5 animate-on-scroll">
+          How it helps your business
+        </h2>
+        <div class="space-y-4 text-surface-600 text-body-md leading-relaxed animate-on-scroll">
+          <p>
+            AI and automation remove the manual work from repetitive tasks. When customer inquiries, data processing, and operational workflows run automatically, your team focuses on high-value work.
+          </p>
+          <p>
+            We integrate AI capabilities into your existing systems — not as a gimmick, but as practical tools that improve efficiency, reduce errors, and scale with your business.
+          </p>
+        </div>
+      </div>
+
+      <div class="mb-16 md:mb-20">
+        <h2 class="text-2xl md:text-3xl font-bold text-surface-800 tracking-tight mb-8 animate-on-scroll">
+          Our process
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger-children">
+          {workflow.map((w) => (
+            <div class="animate-on-scroll flex flex-col p-5 rounded-2xl border border-surface-200 bg-white">
+              <span class="text-sm font-semibold text-surface-400 mb-3">{w.step}</span>
+              <h3 class="text-lg font-semibold text-surface-700">{w.title}</h3>
+              <p class="mt-2 text-sm text-surface-500 leading-relaxed">{w.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="border-t border-surface-200 pt-12 animate-on-scroll">
+        <h2 class="text-xl font-bold text-surface-800 mb-5">Related services</h2>
+        <div class="flex flex-wrap gap-3">
+          <a href="/services/software-development/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Software Development
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+          <a href="/services/web-development/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Web Development
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+          <a href="/services/automation-integrations/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Automation & Integrations
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+          <a href="/services/shopify-development/" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-surface-200 bg-surface-100 text-sm font-medium text-surface-600 hover:border-surface-300 hover:text-brand-500 transition-all">
+            Shopify Development
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CTASection
+    heading="Ready to automate with AI?"
+    description="Let's explore how AI and automation can improve your business operations."
+    ctaText="Discuss Your Project"
+    ctaHref="/contact/"
+  />
+</BaseLayout>

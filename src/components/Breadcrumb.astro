@@ -1,0 +1,56 @@
+---
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  items: BreadcrumbItem[];
+}
+
+const { items } = Astro.props;
+const currentPath = Astro.url.pathname;
+
+const schemaItems = [
+  { name: "Home", url: "/" },
+  ...items.map((item) => ({
+    name: item.label,
+    url: item.href || currentPath,
+  })),
+];
+---
+
+<nav aria-label="Breadcrumb" class="mb-8 md:mb-10">
+  <ol class="flex flex-wrap items-center gap-1.5 text-sm text-surface-400" itemscope itemtype="https://schema.org/BreadcrumbList">
+    {schemaItems.map((item, i) => (
+      <li
+        class="flex items-center gap-1.5"
+        itemprop="itemListElement"
+        itemscope
+        itemtype="https://schema.org/ListItem"
+      >
+        {i > 0 && (
+          <svg class="w-3.5 h-3.5 text-surface-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        )}
+        {item.url !== currentPath || i === schemaItems.length - 1 ? (
+          item.href ? (
+            <a
+              href={item.url}
+              class="hover:text-surface-700 transition-colors"
+              itemprop="item"
+            >
+              <span itemprop="name">{item.name}</span>
+            </a>
+          ) : (
+            <span class="text-surface-700" itemprop="name" aria-current="page">{item.name}</span>
+          )
+        ) : (
+          <span class="text-surface-700" itemprop="name" aria-current="page">{item.name}</span>
+        )}
+        <meta itemprop="position" content={String(i + 1)} />
+      </li>
+    ))}
+  </ol>
+</nav>
