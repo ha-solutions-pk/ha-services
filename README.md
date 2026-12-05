@@ -1,6 +1,6 @@
-# HA Services
+# HA Solutions
 
-Website for **HA Services** — a full-service development and technology company
+Website for **HA Solutions** — a full-service development and technology company
 (web development, Shopify, custom software, AI & automation, cloud
 infrastructure, SEO, and technical support for businesses worldwide).
 
