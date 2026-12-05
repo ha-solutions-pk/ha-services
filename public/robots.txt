@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://agency.hanzlaahmad.com/sitemap-index.xml
