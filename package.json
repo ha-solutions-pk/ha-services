@@ -2,7 +2,7 @@
   "name": "ha-services",
   "type": "module",
   "version": "1.0.0",
-  "description": "HA Services — Development & Technology Services (web, Shopify, software, AI, cloud, SEO)",
+  "description": "HA Solutions — Development & Technology Services (web, Shopify, software, AI, cloud, SEO)",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
