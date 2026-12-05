@@ -1,8 +1,8 @@
-const SITE_URL = import.meta.env.SITE_URL || "https://ha-services.vercel.app";
+const SITE_URL = import.meta.env.SITE_URL || "https://agency.hanzlaahmad.com";
 
 export const siteConfig = {
   url: SITE_URL,
-  name: "HA Services",
+  name: "HA Solutions",
   tagline: "Growth | Visibility | Success",
   description:
     "Full-service development and technology company. Web development, Shopify, software, AI, cloud infrastructure, SEO, and technical support for businesses worldwide.",
